@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon'
+import { useEscape } from '../lib/useEscape'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const DOW = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
@@ -50,6 +51,7 @@ export default function DatePicker({ value, onChange, min, max, required, disabl
     return Number.isNaN(d.getTime()) ? new Date() : d
   })
   const wrapRef = useRef(null)
+  useEscape(open, () => setOpen(false))
 
   useEffect(() => {
     setText(isoToDisplay(value))

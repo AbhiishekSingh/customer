@@ -4,6 +4,7 @@ import { api } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import { fmtDateTime } from './ui'
 import Icon from './Icon'
+import { useEscape } from '../lib/useEscape'
 import { APP_NAME, APP_LOGO } from '../lib/brand'
 
 const NAV_HOME = ['/dashboard', 'Home', 'home']
@@ -82,6 +83,8 @@ function NotificationBell() {
     return () => document.removeEventListener('mousedown', onDoc)
   }, [open])
 
+  useEscape(open, () => setOpen(false))
+
   const unread = notifs.filter((n) => !n.read).length
 
   async function openNotif(n) {
@@ -151,6 +154,7 @@ function NotificationBell() {
 function AccountMenu({ user, roleLabel, logout }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
+  useEscape(open, () => setOpen(false))
 
   useEffect(() => {
     if (!open) return

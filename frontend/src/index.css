@@ -494,3 +494,14 @@ th.sortable:hover{color:var(--ink-2)}
   background:#f6f6f8;
   overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
 }
+
+/* Type-to-search Sort No. box (Customer Visit Entry) */
+.combo{position:relative;width:100%}
+.combo>input{width:100%}
+.combo-list{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm,6px);box-shadow:0 8px 24px rgba(20,20,40,.12);max-height:300px;overflow:auto;min-width:300px}
+.combo-list li{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:7px 9px;border-radius:5px;cursor:pointer;font-size:13px}
+.combo-list li.hi{background:var(--indigo-soft)}
+.combo-dev{color:var(--ink,#222);font-size:12.5px}
+.combo-meta{color:var(--muted);font-size:12px;flex-basis:100%}
+.combo-list li.combo-none{color:var(--muted);cursor:default}
+.bad-text{color:var(--bad)}

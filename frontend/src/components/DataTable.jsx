@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import Icon from './Icon'
+import { useEscape } from '../lib/useEscape'
 
 const OPS_BY_TYPE = {
   number: [['eq', '='], ['neq', '≠'], ['gt', '>'], ['gte', '≥'], ['lt', '<'], ['lte', '≤']],
@@ -71,6 +72,8 @@ export default function DataTable({
   const [hidden, setHidden] = useState(() => new Set())
   const [showCols, setShowCols] = useState(false)
   const [showFilters, setShowFilters] = useState(false)
+  useEscape(showCols, () => setShowCols(false))
+  useEscape(showFilters, () => setShowFilters(false))
   const [filters, setFilters] = useState([]) // {id, key, op, value}
   const [combinator, setCombinator] = useState('AND')
 

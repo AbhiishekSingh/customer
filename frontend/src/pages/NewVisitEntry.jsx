@@ -11,7 +11,7 @@ import EvidenceModal from '../components/EvidenceModal'
 import DatePicker from '../components/DatePicker'
 import ImageUpload, { displaySrc } from '../components/ImageUpload'
 import FileAttachments from '../components/FileAttachments'
-import ItemPickerModal from '../components/ItemPickerModal'
+import FabricCombobox from '../components/FabricCombobox'
 import ItemDetailsModal from '../components/ItemDetailsModal'
 import { snapshotFromFabric } from '../lib/itemDetails'
 
@@ -47,7 +47,7 @@ export default function NewVisitEntry() {
   const [swatchHistory, setSwatchHistory] = useState([])
   const [newAttendee, setNewAttendee] = useState(null) // {team_name, name, designation, email, phone} or null when closed
   const [addingAttendee, setAddingAttendee] = useState(false)
-  const [pickerFor, setPickerFor] = useState(null) // line index the item picker modal is open for, or null
+  const [refocusLine, setRefocusLine] = useState(null) // line whose Sort No. box should take focus after "Change"
   const [detailsFor, setDetailsFor] = useState(null) // line index the item details modal is open for, or null
 
   const customer = useMemo(() => customers?.find((c) => c.id === customerId), [customers, customerId])
@@ -381,7 +381,7 @@ export default function NewVisitEntry() {
                       ))}
                     </select>
                     <div style={{ flex: '1 1 160px' }}>
-                      {/* Once a Sort No. is picked (typed match or via the search picker), the field
+                      {/* Once a Sort No. is picked (from the type-to-search suggestions, or Enter on an exact code), the field
                           LOCKS — no more free typing over it. Per Urvish's final-review point "When
                           clicking on search I am able to edit the details. This should not happen" —
                           the only ways to change it from here are "Change" (clears the pick so it can
@@ -392,7 +392,10 @@ export default function NewVisitEntry() {
                           <div style={{ flex: 1, minWidth: 90 }} className="locked-code">
                             <b>{l.fabric_code}</b>
                           </div>
-                          <button type="button" className="btn sm" title="Clear and pick a different item" onClick={() => selectFabricCode(i, '')}>
+                          <button type="button" className="btn sm" title="Clear and pick a different item" onClick={() => {
+                              selectFabricCode(i, '')
+                              setRefocusLine(i)
+                            }}>
                             Change
                           </button>
                           <button type="button" className="btn sm" title="View / edit item details" onClick={() => setDetailsFor(i)}>
@@ -400,18 +403,14 @@ export default function NewVisitEntry() {
                           </button>
                         </div>
                       ) : (
-                        <div className="row" style={{ gap: 4, flexWrap: 'nowrap' }}>
-                          <input
-                            style={{ flex: 1, minWidth: 90 }}
-                            placeholder="Sort no. (fabric code)"
-                            value={l.fabric_code}
-                            onChange={(e) => selectFabricCode(i, e.target.value.toUpperCase())}
-                            list="fabric-codes"
-                          />
-                          <button type="button" className="btn sm" title="Browse & filter items" onClick={() => setPickerFor(i)}>
-                            <Icon name="search" size={13} />
-                          </button>
-                        </div>
+                        <FabricCombobox
+                          fabrics={fabrics}
+                          autoFocus={refocusLine === i}
+                          onSelect={(code) => {
+                            selectFabricCode(i, code)
+                            setRefocusLine(null)
+                          }}
+                        />
                       )}
                       {picked ? (
                         <div className="hint" style={{ marginTop: 2 }}>
@@ -436,13 +435,6 @@ export default function NewVisitEntry() {
                 </div>
               )
             })}
-            <datalist id="fabric-codes">
-              {fabrics.map((f) => (
-                <option key={f.id} value={f.code}>
-                  {(f.development_no || f.name) + ' · ' + [f.fabric_category, f.fabric_type, f.supplier].filter(Boolean).join(' / ')}
-                </option>
-              ))}
-            </datalist>
             <button type="button" className="btn sm" onClick={addLine}>
               ＋ Add line
             </button>
@@ -462,16 +454,6 @@ export default function NewVisitEntry() {
 
       {showEvidence && customer ? (
         <EvidenceModal customerId={customer.id} customerName={customer.name} onClose={() => setShowEvidence(false)} />
-      ) : null}
-      {pickerFor !== null ? (
-        <ItemPickerModal
-          fabrics={fabrics}
-          onChoose={(code) => {
-            selectFabricCode(pickerFor, code)
-            setPickerFor(null)
-          }}
-          onClose={() => setPickerFor(null)}
-        />
       ) : null}
       {detailsFor !== null && lines[detailsFor]?.item_details ? (
         <ItemDetailsModal

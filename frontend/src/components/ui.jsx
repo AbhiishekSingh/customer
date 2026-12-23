@@ -1,3 +1,4 @@
+import { useEscape } from '../lib/useEscape'
 import Icon from './Icon'
 
 // Keep only digits, capped at `max` characters (use for pincode etc.)
@@ -68,6 +69,7 @@ export function Field({ label, children, hint }) {
 }
 
 export function Modal({ title, onClose, footer, wide, children }) {
+  useEscape(Boolean(onClose), () => onClose && onClose())
   return (
     <div className="modal-bg" onMouseDown={(e) => e.target === e.currentTarget && onClose && onClose()}>
       <div className={'modal' + (wide ? ' wide' : '')}>
