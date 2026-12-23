@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import { fmtDateTime } from './ui'
@@ -201,6 +201,29 @@ export default function Shell({ children }) {
   const [search, setSearch] = useState('')
   const [homeBadge, setHomeBadge] = useState(0)
   const [blBadge, setBlBadge] = useState(0)
+  // Desktop: sidebar can shrink to an icon rail (remembered per browser).
+  // Under 1024px wide it is a slide-in drawer opened from the top bar's menu button instead.
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('cf.sidebar.collapsed') === '1'
+    } catch {
+      return false
+    }
+  })
+  const [drawer, setDrawer] = useState(false)
+  const location = useLocation()
+  useEffect(() => setDrawer(false), [location.pathname, location.search])
+  useEscape(drawer, () => setDrawer(false))
+  function toggleCollapsed() {
+    setCollapsed((c) => {
+      try {
+        localStorage.setItem('cf.sidebar.collapsed', c ? '0' : '1')
+      } catch {
+        /* storage unavailable: still toggles for this visit */
+      }
+      return !c
+    })
+  }
 
   useEffect(() => {
     api.get('/notifications').then((ns) => setHomeBadge(ns.filter((n) => !n.read).length)).catch(() => {})
@@ -239,9 +262,9 @@ export default function Shell({ children }) {
           {g.items
             .filter((it) => !it[3] || (it[3] === 'admin' ? isAdmin(user?.role) : it[3] === 'mgr' ? isMgr(user?.role) : true))
             .map((it) => (
-              <NavLink key={it[0]} to={it[0]} className={({ isActive }) => (isActive ? 'active' : '')}>
+              <NavLink key={it[0]} to={it[0]} title={collapsed ? it[1] : undefined} className={({ isActive }) => (isActive ? 'active' : '')}>
                 <span className="ic"><Icon name={it[2]} size={16} /></span>
-                {it[1]}
+                <span className="lbl">{it[1]}</span>
                 {it[0] === '/blacklist' && blBadge ? <span className="count hot">{blBadge > 9 ? '9+' : blBadge}</span> : null}
               </NavLink>
             ))}
@@ -251,8 +274,9 @@ export default function Shell({ children }) {
   }
 
   return (
-    <div className="layout">
-      <aside className="side">
+    <div className={'layout' + (collapsed ? ' collapsed' : '') + (drawer ? ' drawer-open' : '')}>
+      {drawer ? <div className="side-backdrop" onClick={() => setDrawer(false)} aria-hidden="true"></div> : null}
+      <aside className="side" id="app-sidebar">
         <div className="brand" title={APP_NAME}>
           <img className="brand-logo" src={APP_LOGO} alt="" />
           <div className="brand-tx">
@@ -261,17 +285,27 @@ export default function Shell({ children }) {
           </div>
         </div>
         <nav className="nav">
-          <NavLink to={NAV_HOME[0]} className={({ isActive }) => (isActive ? 'active' : '')}>
+          <NavLink to={NAV_HOME[0]} title={collapsed ? NAV_HOME[1] : undefined} className={({ isActive }) => (isActive ? 'active' : '')}>
             <span className="ic"><Icon name={NAV_HOME[2]} size={16} /></span>
-            {NAV_HOME[1]}
+            <span className="lbl">{NAV_HOME[1]}</span>
             {homeBadge ? <span className="count">{homeBadge > 9 ? '9+' : homeBadge}</span> : null}
           </NavLink>
           {pinnedGroup ? renderGroup(pinnedGroup) : null}
           <div className="nav-scroll">{scrollGroups.map(renderGroup)}</div>
         </nav>
+        <button type="button" className="side-collapse" onClick={toggleCollapsed} aria-expanded={!collapsed} aria-controls="app-sidebar" title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+          <Icon name="sidebar" size={16} />
+          <span className="lbl">Collapse</span>
+        </button>
+        <button type="button" className="side-close" onClick={() => setDrawer(false)} aria-label="Close menu">
+          <Icon name="x" size={16} />
+        </button>
       </aside>
       <div className="main">
         <div className="top">
+          <button type="button" className="menu-btn" onClick={() => setDrawer(true)} aria-label="Open menu" aria-controls="app-sidebar" aria-expanded={drawer}>
+            <Icon name="menu" size={18} />
+          </button>
           <input
             className="gsearch"
             placeholder="Search customers…"
