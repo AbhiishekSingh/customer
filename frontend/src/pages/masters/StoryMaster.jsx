@@ -14,7 +14,7 @@ export default function StoryMaster() {
 
   return (
     <div>
-      <PageHead title="Story" sub="Used to group items by design story on the Item Master. Categories are never deleted, only deactivated." />
+      <PageHead title="Story" />
       <CategoryBlock title="Story" hint="Used to group items by design story on the Item Master." type="story" canEdit={canEdit} usageCounts={storyCounts} />
     </div>
   )

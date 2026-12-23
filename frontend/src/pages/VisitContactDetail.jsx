@@ -149,7 +149,6 @@ export default function VisitContactDetail() {
       </div>
       <PageHead
         title={<>{c.name} {c.blacklist_cat ? blPill(c.blacklist_cat) : null}</>}
-        sub={`${v.visit_code} · Follow-up for ${contact?.name || ''} · visit on ${fmtDate(v.date)} · emails from ${ownerName || ''}`}
         actions={
           <>
             {!vc.order_placed ? (

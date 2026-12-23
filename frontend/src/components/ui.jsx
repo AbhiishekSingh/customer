@@ -30,12 +30,11 @@ export function Empty({ text }) {
   return <div className="empty">{text}</div>
 }
 
-export function PageHead({ title, sub, actions }) {
+export function PageHead({ title, actions }) {
   return (
     <div className="page-head">
       <div className="grow">
         <h1>{title}</h1>
-        {sub ? <p className="hint">{sub}</p> : null}
       </div>
       {actions}
     </div>

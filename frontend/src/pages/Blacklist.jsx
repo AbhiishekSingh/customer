@@ -181,7 +181,7 @@ export default function Blacklist() {
 
   return (
     <div>
-      <PageHead title="Blacklist" sub="The system checks the rules every day and only SUGGESTS a blacklist. A company is blacklisted only when ALL Top Management members approve." />
+      <PageHead title="Blacklist" />
 
       <div className="grid g3">
         {['A', 'B', 'C'].map((k) => (

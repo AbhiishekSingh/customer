@@ -57,7 +57,6 @@ export default function EntryList() {
     <div>
       <PageHead
         title="Customer Visit Entry"
-        sub="One entry per meeting with a company. Record who attended and what each person selected — every person who takes swatches gets their own 5 follow-up emails."
         actions={
           user?.role !== 'top' ? (
             <button className="btn primary" onClick={() => navigate('/entry/new')} type="button">

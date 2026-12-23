@@ -14,7 +14,7 @@ export default function SupplierMaster() {
 
   return (
     <div>
-      <PageHead title="Supplier" sub="Used on the Item Master. Categories are never deleted, only deactivated." />
+      <PageHead title="Supplier" />
       <CategoryBlock
           title="Supplier"
           hint="Used for Existing Supplier, Additional LAPF Domestic and LAPF Export on the Item Master — used count counts an item once even if a supplier appears in more than one of those fields on it."

@@ -96,7 +96,7 @@ export default function NewCustomer() {
 
   return (
     <div>
-      <PageHead title="New customer" sub="A customer needs at least one contact with an email." />
+      <PageHead title="New customer" />
       <form className="card" onSubmit={submit} style={{ maxWidth: 760 }}>
         <ErrBox message={err} />
         <div className="grid g2">

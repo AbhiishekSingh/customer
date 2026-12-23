@@ -81,7 +81,6 @@ export default function Reports() {
     <div>
       <PageHead
         title="Reports"
-        sub="Funnel, reply-rate by email number, team performance and engagement mix across all customers."
         actions={
           <>
             <button className="btn" onClick={exportCsv} type="button">

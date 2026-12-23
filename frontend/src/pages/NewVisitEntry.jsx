@@ -206,7 +206,7 @@ export default function NewVisitEntry() {
       <div className="crumb">
         <a onClick={() => navigate('/entry')}>Customer Visit Entry</a>
       </div>
-      <PageHead title="New visit entry" sub="Record who attended and what each person took. Every attendee with items gets their own 5-mail follow-up schedule." />
+      <PageHead title="New visit entry" />
 
       {reviewing ? (
         <ReviewStep

@@ -17,7 +17,7 @@ export default function CountriesStatesMaster() {
 
   return (
     <div>
-      <PageHead title="Countries & States" sub="Used in registered and contact addresses. Categories are never deleted, only deactivated." />
+      <PageHead title="Countries & States" />
       <CountriesStates canEdit={canEdit} countryCounts={countryCounts} stateCounts={stateCounts} />
     </div>
   )

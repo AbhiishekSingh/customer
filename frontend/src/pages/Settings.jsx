@@ -75,7 +75,6 @@ export default function Settings() {
     <div>
       <PageHead
         title="Settings"
-        sub="Planned emails are recalculated when you save."
         actions={
           !['holidays', 'templates'].includes(tab) ? (
             <button className="btn primary" disabled={busy} onClick={() => save()} type="button">

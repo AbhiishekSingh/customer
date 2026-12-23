@@ -14,7 +14,7 @@ export default function FabricTypeMaster() {
 
   return (
     <div>
-      <PageHead title="Fabric Type" sub="e.g. Twill, Jacquard, Dobby — used on the Item Master. Categories are never deleted, only deactivated." />
+      <PageHead title="Fabric Type" />
       <CategoryBlock title="Fabric Type" hint="e.g. Twill, Jacquard, Dobby — used on the Item Master." type="fabric_type" canEdit={canEdit} usageCounts={fabricTypeCounts} />
     </div>
   )

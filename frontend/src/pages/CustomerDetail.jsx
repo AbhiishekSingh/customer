@@ -160,7 +160,6 @@ export default function CustomerDetail() {
       </div>
       <PageHead
         title={<>{c.name} {c.blacklist_cat ? blPill(c.blacklist_cat) : null}</>}
-        sub={`${c.customer_code} · ${c.category || ''} · ${c.city || ''}${c.city && c.country ? ', ' : ''}${c.country || ''} · owner ${ownerName}`}
         actions={
           user?.role !== 'top' ? (
             <button className="btn primary" onClick={() => navigate(`/entry/new?customer=${c.id}`)} type="button">

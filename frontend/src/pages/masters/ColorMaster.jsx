@@ -22,7 +22,7 @@ export default function ColorMaster() {
 
   return (
     <div>
-      <PageHead title="Colors" sub="Used when logging which colour was given on a visit. Categories are never deleted, only deactivated." />
+      <PageHead title="Colors" />
       <CategoryBlock title="Colors" hint="Used when logging which colour was given on a visit." type="color" canEdit={canEdit} usageCounts={colorCounts} />
     </div>
   )

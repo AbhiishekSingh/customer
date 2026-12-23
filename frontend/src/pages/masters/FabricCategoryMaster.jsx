@@ -14,7 +14,7 @@ export default function FabricCategoryMaster() {
 
   return (
     <div>
-      <PageHead title="Fabric Category" sub="Woven or Knit, used on the Item Master. Categories are never deleted, only deactivated." />
+      <PageHead title="Fabric Category" />
       <CategoryBlock title="Fabric Category" hint="Woven or Knit." type="fabric_category" canEdit={canEdit} usageCounts={fabricCategoryCounts} />
     </div>
   )

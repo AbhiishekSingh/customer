@@ -14,7 +14,7 @@ export default function SeasonMaster() {
 
   return (
     <div>
-      <PageHead title="Season" sub="Used on the Item Master, with optional From/To dates. Categories are never deleted, only deactivated." />
+      <PageHead title="Season" />
       <SeasonBlock canEdit={canEdit} usageCounts={seasonCounts} />
     </div>
   )

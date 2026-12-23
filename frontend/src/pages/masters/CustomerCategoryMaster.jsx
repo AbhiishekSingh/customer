@@ -16,7 +16,7 @@ export default function CustomerCategoryMaster() {
 
   return (
     <div>
-      <PageHead title="Customer categories" sub="Used to group customers and filter customers and reports. Categories are never deleted, only deactivated." />
+      <PageHead title="Customer categories" />
       <CategoryBlock title="Customer categories" hint="Used to group customers and filter customers and reports." type="customer" canEdit={canEdit} usageCounts={customerCatCounts} />
     </div>
   )

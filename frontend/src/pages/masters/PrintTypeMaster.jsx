@@ -14,7 +14,7 @@ export default function PrintTypeMaster() {
 
   return (
     <div>
-      <PageHead title="Print Type" sub="e.g. Dyed, RFD, Digital Print — used on the Item Master. Categories are never deleted, only deactivated." />
+      <PageHead title="Print Type" />
       <CategoryBlock title="Print Type" hint="e.g. Dyed, RFD, Digital Print — used on the Item Master." type="print_type" canEdit={canEdit} usageCounts={printTypeCounts} />
     </div>
   )

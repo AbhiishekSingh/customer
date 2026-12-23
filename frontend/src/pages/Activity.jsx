@@ -33,7 +33,7 @@ export default function Activity() {
 
   return (
     <div>
-      <PageHead title="Activity log" sub="Append-only record of every significant action taken in the system." />
+      <PageHead title="Activity log" />
       <div className="row" style={{ marginBottom: 10 }}>
         <select style={{ width: 'auto' }} value={who} onChange={(e) => setWho(e.target.value)}>
           <option value="">Everyone</option>

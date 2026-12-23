@@ -73,7 +73,6 @@ export default function Customers() {
     <div>
       <PageHead
         title="Customers"
-        sub="Every company with at least one visit or contact on record."
         actions={
           <>
             {isMgr(user?.role) ? (

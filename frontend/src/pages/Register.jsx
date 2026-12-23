@@ -161,7 +161,7 @@ export default function Register() {
 
   return (
     <div>
-      <PageHead title="Swatch Register" sub="Which company, team and person took which sort numbers, and how much." />
+      <PageHead title="Swatch Register" />
       <div className="kpis" style={{ gridTemplateColumns: 'repeat(5,minmax(0,1fr))' }}>
         <div className="kpi">
           <div className="v">{companies}</div>

@@ -83,7 +83,7 @@ export default function Outbox() {
 
   return (
     <div>
-      <PageHead title="Sent Emails" sub="Full log of every follow-up, intimation and management report email sent." />
+      <PageHead title="Sent Emails" />
       <div className="tabs">
         {tabs.map(([k, l]) => (
           <a key={k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>

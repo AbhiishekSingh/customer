@@ -124,7 +124,6 @@ export default function Visits() {
     <div>
       <PageHead
         title="Follow-ups"
-        sub="One follow-up per person who took swatches. Each sends 5 emails automatically."
         actions={
           <>
             {isMgr(user?.role) ? (

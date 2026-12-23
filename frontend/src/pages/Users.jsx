@@ -48,7 +48,6 @@ export default function Users() {
     <div>
       <PageHead
         title="Users & roles"
-        sub="Admin manages accounts and roles. New users get an invite link to set their own password."
         actions={
           <button className="btn primary" onClick={() => setAdding(true)} type="button">
             ＋ Add user

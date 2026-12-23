@@ -89,7 +89,6 @@ export default function Fabrics() {
     <div>
       <PageHead
         title="Items (fabrics)"
-        sub="Item Master — matches the client's AW 27-28 Commercial sheet. Pick from this list when logging a visit — inactive items cannot be distributed."
         actions={
           <>
             <button className="btn" onClick={() => setImporting(true)} type="button">
