@@ -505,3 +505,58 @@ th.sortable:hover{color:var(--ink-2)}
 .combo-meta{color:var(--muted);font-size:12px;flex-basis:100%}
 .combo-list li.combo-none{color:var(--muted);cursor:default}
 .bad-text{color:var(--bad)}
+
+/* =====================================================================================
+   THEME — "Slate Glass" (design option 2A, plain background). Everything that changes the
+   look lives in this block; delete it to return to the previous dark-sidebar theme.
+   Plain cool-grey page; frosted white cards, top bar and a floating sidebar; rounder corners;
+   soft two-layer shadows.
+   ===================================================================================== */
+:root{
+  --bg:#e8ecf1; --line:#dde2e9; --line-2:#edf0f4;
+  --glass:rgba(255,255,255,.80); --glass-edge:rgba(255,255,255,.9); --glass-solid:#fafbfc;
+  --radius:18px; --radius-sm:10px; --radius-lg:22px;
+  --shadow-1:0 1px 2px rgba(30,41,59,.05),0 10px 28px -12px rgba(30,41,59,.18);
+  --shadow-2:0 2px 6px rgba(30,41,59,.06),0 18px 40px -14px rgba(30,41,59,.26);
+  --blur:blur(14px) saturate(140%);
+}
+/* shell: floating sidebar + floating top bar */
+.layout{grid-template-columns:224px 1fr;gap:14px;padding:14px}
+.side{top:14px;height:calc(100vh - 28px);background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  border:1px solid var(--glass-edge);border-radius:var(--radius-lg);box-shadow:var(--shadow-1);color:var(--ink-2);padding:16px 10px}
+.brand b{color:var(--ink)}
+.brand span{color:var(--muted)}
+.nav a{color:#3d4152;border-radius:12px}
+.nav a:hover{background:rgba(30,41,59,.06)}
+.nav a.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(30,41,59,.06),0 6px 16px -8px rgba(30,41,59,.3)}
+.nav-group>.gh{color:#646a7d}
+.nav-group>.gh:hover{color:var(--ink)}
+.nav .count{background:rgba(30,41,59,.09);color:var(--ink-2)}
+.nav .count.hot{background:var(--bad);color:#fff}
+.nav-scroll{scrollbar-color:rgba(30,41,59,.2) transparent}
+.nav-scroll::-webkit-scrollbar-thumb{background:rgba(30,41,59,.2)}
+.nav-scroll::-webkit-scrollbar-thumb:hover{background:rgba(30,41,59,.32)}
+.demo-box{border-top-color:var(--line);color:var(--muted)}
+.demo-box b{color:var(--ink)}
+.demo-box button{background:#fff;border-color:var(--line);color:var(--ink)}
+.demo-box button:hover{background:var(--line-2)}
+.nav-sec{color:var(--muted)}
+.top{top:14px;border:1px solid var(--glass-edge);border-radius:16px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:var(--shadow-1);padding:9px 16px}
+.content{padding:20px 4px 48px}
+/* cards, KPI strip, popups */
+.card,.kpis{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-edge);box-shadow:var(--shadow-1)}
+.card:has(table){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-solid)}
+th{background:#f3f5f8}
+th.act,td.act{background:var(--glass-solid)}
+tr.click:hover td,tr.click:hover td.act{background:#f2f4f8}
+.modal{border-radius:var(--radius-lg);box-shadow:var(--shadow-2)}
+.modal-bg{background:rgba(30,36,52,.38);backdrop-filter:blur(3px)}
+/* controls */
+.btn.primary{box-shadow:0 6px 14px -6px rgba(59,63,181,.55)}
+.btn.primary:hover{box-shadow:0 8px 18px -6px rgba(59,63,181,.6)}
+@media (max-width:800px){
+  .layout{padding:10px;gap:10px}
+  .side{position:static;height:auto}
+  .top{top:0}
+}
