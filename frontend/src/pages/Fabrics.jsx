@@ -58,6 +58,7 @@ function thumb(f) {
 
 export default function Fabrics() {
   const [editing, setEditing] = useState(null) // fabric object, or {} for new
+  const [viewing, setViewing] = useState(null) // fabric shown read-only in the detail popup
   const { data: fabrics, error, loading, reload } = useApi(() => api.get('/fabrics'), [])
   const [importing, setImporting] = useState(false)
   const [showInactive, setShowInactive] = useState(false)
@@ -112,12 +113,23 @@ export default function Fabrics() {
         searchHint="Search by Sort No., Dev No., supplier…"
         emptyText="No items yet."
         rowClass={(f) => (f.status !== 'active' ? 'row-dim' : '')}
+        onRowClick={(f) => setViewing(f)}
         actions={(f) => (
           <button className="btn sm" onClick={() => setEditing(f)} type="button">
             Edit
           </button>
         )}
       />
+      {viewing ? (
+        <ItemViewModal
+          fabric={viewing}
+          onClose={() => setViewing(null)}
+          onEdit={() => {
+            setEditing(viewing)
+            setViewing(null)
+          }}
+        />
+      ) : null}
       {editing ? <FabricModal fabric={editing} onClose={() => setEditing(null)} onDone={reload} /> : null}
       {importing ? (
         <CsvImportModal
@@ -141,6 +153,78 @@ export default function Fabrics() {
         />
       ) : null}
     </div>
+  )
+}
+
+// Read-only view of every Item Master field, in the same order as the edit form below.
+// Opened by clicking a row; "Edit" swaps it for FabricModal.
+const VIEW_SECTIONS = [
+  ['Classification', [['gender', 'Gender'], ['season', 'Season'], ['story', 'Story']]],
+  [
+    'Sheet details',
+    [
+      ['warp', 'Warp'], ['weft', 'Weft'], ['composition', 'Fabric Blend / Composition'], ['fin_const', 'Fin. Construction'],
+      ['fibre', 'FIBRE'], ['yarn_details', 'Yarn Details'], ['structure_gauge', 'Structure/Gauge'], ['dia_inch', 'Dia in inch'],
+      ['sort_no_sticker', 'Sort no. for Sticker Printing'], ['gsm', 'GSM'], ['width_cm', 'Width in cm'], ['width_inch', 'Width in inch'],
+    ],
+  ],
+  ['Fabric type', [['fabric_type', 'Fabric Type'], ['print_type', 'Print Type'], ['fabric_category', 'Fabric Category']]],
+  [
+    'Supplier & commercial',
+    [
+      ['supplier', 'Existing Supplier'], ['price_meter', 'Price/meter'], ['moq', 'MOQ/MCQ'],
+      ['lapf_domestic', 'Additional LAPF Domestic'], ['lapf_export', 'LAPF Export'],
+    ],
+  ],
+]
+
+function shown(v) {
+  if (Array.isArray(v)) return v.length ? v.join(', ') : '—'
+  return v || v === 0 ? String(v) : '—'
+}
+
+function ItemViewModal({ fabric: f, onClose, onEdit }) {
+  return (
+    <Modal
+      title={`Item ${f.code}`}
+      wide
+      onClose={onClose}
+      footer={
+        <>
+          <button className="btn" onClick={onClose} type="button">
+            Close
+          </button>
+          <button className="btn primary" onClick={onEdit} type="button">
+            Edit
+          </button>
+        </>
+      }
+    >
+      <div className="item-view-head">
+        {thumb(f)}
+        <div>
+          <b>{f.code}</b>
+          <span>{f.development_no ? `Dev No. ${f.development_no}` : 'No development number'}</span>
+        </div>
+        <Pill text={f.status === 'active' ? 'Active' : 'Inactive'} cls={f.status === 'active' ? 'p-ok' : 'p-bad'} />
+        <span className="hint">Used in {f.used_count || 0} visit{f.used_count === 1 ? '' : 's'}</span>
+      </div>
+      {VIEW_SECTIONS.map(([title, fields]) => (
+        <section key={title}>
+          <h4 style={{ margin: '16px 0 8px' }}>{title}</h4>
+          <dl className="item-view">
+            {fields.map(([key, label]) => (
+              <div key={key}>
+                <dt>{label}</dt>
+                <dd className={shown(f[key]) === '—' ? 'none' : ''}>{shown(f[key])}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+      <h4 style={{ margin: '16px 0 8px' }}>Remark</h4>
+      <p className={'item-remark' + (f.remark ? '' : ' none')}>{f.remark || '—'}</p>
+    </Modal>
   )
 }
 

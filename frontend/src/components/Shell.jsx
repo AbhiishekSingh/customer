@@ -4,6 +4,7 @@ import { api } from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import { fmtDateTime } from './ui'
 import Icon from './Icon'
+import { APP_NAME, APP_LOGO } from '../lib/brand'
 
 const NAV_HOME = ['/dashboard', 'Home', 'home']
 const NAV = [
@@ -248,9 +249,12 @@ export default function Shell({ children }) {
   return (
     <div className="layout">
       <aside className="side">
-        <div className="brand">
-          <b>Customer Follow-Up</b>
-          <span>{roleLabel}</span>
+        <div className="brand" title={APP_NAME}>
+          <img className="brand-logo" src={APP_LOGO} alt="" />
+          <div className="brand-tx">
+            <b>{APP_NAME}</b>
+            <span>{roleLabel}</span>
+          </div>
         </div>
         <nav className="nav">
           <NavLink to={NAV_HOME[0]} className={({ isActive }) => (isActive ? 'active' : '')}>

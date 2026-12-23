@@ -43,8 +43,10 @@ p.hint{margin:4px 0 0}
 /* ---------- shell ---------- */
 .layout{display:grid;grid-template-columns:208px 1fr;min-height:100vh}
 .side{background:var(--side);color:#c6c8d6;padding:14px 8px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
-.brand{padding:4px 10px 8px}
-.brand b{display:block;font-size:14.5px;color:#fff;line-height:1.2;letter-spacing:-.01em}
+.brand{padding:4px 8px 10px;display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{width:34px;height:34px;border-radius:50%;flex:none;object-fit:cover;background:#fff}
+.brand-tx{min-width:0}
+.brand b{display:block;font-size:13.5px;color:#fff;line-height:1.25;letter-spacing:-.01em}
 .brand span{font-size:11px;color:#7d8098}
 /* The menu has grown (10 extra "Other Masters" links) since this was first laid out, so on a
    shorter browser window (toolbars/bookmarks bar and the OS taskbar eating into the real viewport
@@ -168,6 +170,19 @@ tr:last-child td{border-bottom:0}
 tr.click{cursor:pointer;transition:background .1s var(--ease)}
 tr.click:hover td{background:#f8f8fb}
 td.act{text-align:right;white-space:nowrap}
+/* Keep the row's Edit/actions column in view on wide tables (e.g. Items) */
+th.act,td.act{position:sticky;right:0;background:var(--panel);box-shadow:-6px 0 6px -6px rgba(0,0,0,.12)}
+th.act{background:#fafafb}
+tr.click:hover td.act{background:#f8f8fb}
+.item-view-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:4px}
+.item-view-head b{display:block;font-size:16px}
+.item-view-head span{font-size:12.5px;color:var(--muted)}
+.item-view-head .hint{margin-left:auto}
+.item-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 18px;margin:0}
+.item-view dt{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.item-view dd{margin:0;font-size:13.5px;overflow-wrap:anywhere}
+.item-view dd.none,.item-remark.none{color:var(--muted)}
+.item-remark{margin:0;white-space:pre-wrap}
 td .sub{font-size:12px;color:var(--muted)}
 
 /* to-do list */

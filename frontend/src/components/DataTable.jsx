@@ -266,7 +266,7 @@ export default function DataTable({
                   {sortKey === c.key ? (sortDir === 'asc' ? ' ▲' : ' ▼') : ''}
                 </th>
               ))}
-              {actions ? <th></th> : null}
+              {actions ? <th className="act"></th> : null}
             </tr>
           </thead>
           <tbody>
