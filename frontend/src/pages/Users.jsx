@@ -93,7 +93,7 @@ export default function Users() {
       </Panel>
 
       <Panel title="Who can do what">
-        <table>
+        <table className="wrap">
           <tr>
             <th>Role</th>
             <th>Can</th>

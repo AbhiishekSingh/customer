@@ -645,3 +645,31 @@ tr.click:hover td,tr.click:hover td.act{background:#f2f4f8}
 .dots i.resp{background:var(--prog);border-color:var(--prog)}
 .dots i.sent{background:var(--prog-mid);border-color:var(--prog)}
 .bar i{background:var(--prog)}
+
+/* ---------- tables placed inside a panel/card ----------
+   A DataTable normally sits straight on the page (its table draws its own card). Inside a Panel
+   (Customer detail tabs, Blacklist, Reports…) that gave a card inside a card, with the search box,
+   Export button and pager flush against the panel edge. Inside a card: pad the toolbar and pager,
+   and let the table run edge to edge as part of the panel instead of a second card. */
+.card .dtable{padding:12px 14px 12px}
+.card .dtable .dt-toolbar{margin-bottom:12px}
+.card .dtable>.card.pad0,.card .dtable .card.pad0{margin:0 -14px;border:0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);border-radius:0;box-shadow:none;background:transparent}
+.card .dtable .dt-footer{margin-top:12px}
+.card .dtable .dt-panel{background:var(--glass-solid)}
+/* header cell above the sticky action column matches the rest of the header row */
+th.act{background:#f3f5f8}
+/* descriptive tables (long sentences) fit the card and wrap instead of scrolling sideways */
+table.wrap{width:100%}
+table.wrap td{white-space:normal}
+table.wrap td:first-child{white-space:nowrap;width:1%}
+/* summary strip on customer / visit pages: same frosted card as the rest */
+.facts{background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--shadow-1)}
+@media (max-width:800px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts>div{border-bottom:1px solid var(--line-2)}
+  .facts>div:nth-child(2n){border-right:0}
+  /* tabs stay on one line and scroll sideways if they don't fit */
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{white-space:nowrap;flex:none}
+}
