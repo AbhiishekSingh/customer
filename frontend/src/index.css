@@ -634,3 +634,14 @@ tr.click:hover td,tr.click:hover td.act{background:#f2f4f8}
   .modal-h,.modal-b,.modal-f{padding-left:14px;padding-right:14px}
   .item-view{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ---------- progress = green everywhere (timeline steps, status dots, progress bars) ----------
+   Solid green = done / replied; light green = sent, waiting for a reply; green ring = next step.
+   Red stays only for bounced emails, grey for planned / not needed. */
+:root{--prog:#1f7a52;--prog-soft:#e2f1e8;--prog-mid:#9fcfb1}
+.tk.done .c,.tk.resp .c{background:var(--prog);border-color:var(--prog);color:#fff}
+.tk.sent .c{background:var(--prog-soft);border-color:var(--prog);color:var(--prog)}
+.tk.next .c{border-color:var(--prog);color:var(--prog);box-shadow:0 0 0 4px var(--prog-soft)}
+.dots i.resp{background:var(--prog);border-color:var(--prog)}
+.dots i.sent{background:var(--prog-mid);border-color:var(--prog)}
+.bar i{background:var(--prog)}
