@@ -283,6 +283,9 @@ export default function Shell({ children }) {
             <b>{APP_NAME}</b>
             <span>{roleLabel}</span>
           </div>
+          <button type="button" className="side-collapse" onClick={toggleCollapsed} aria-expanded={!collapsed} aria-controls="app-sidebar" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
+            <Icon name="sidebar" size={16} />
+          </button>
         </div>
         <nav className="nav">
           <NavLink to={NAV_HOME[0]} title={collapsed ? NAV_HOME[1] : undefined} className={({ isActive }) => (isActive ? 'active' : '')}>
@@ -293,10 +296,6 @@ export default function Shell({ children }) {
           {pinnedGroup ? renderGroup(pinnedGroup) : null}
           <div className="nav-scroll">{scrollGroups.map(renderGroup)}</div>
         </nav>
-        <button type="button" className="side-collapse" onClick={toggleCollapsed} aria-expanded={!collapsed} aria-controls="app-sidebar" title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-          <Icon name="sidebar" size={16} />
-          <span className="lbl">Collapse</span>
-        </button>
         <button type="button" className="side-close" onClick={() => setDrawer(false)} aria-label="Close menu">
           <Icon name="x" size={16} />
         </button>

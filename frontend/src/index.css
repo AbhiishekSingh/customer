@@ -563,25 +563,24 @@ tr.click:hover td,tr.click:hover td.act{background:#f2f4f8}
 
 /* ---------- sidebar: collapse to icon rail (desktop) / slide-in drawer (under 1024px) ---------- */
 .layout{transition:grid-template-columns .2s var(--ease)}
-.side-collapse{display:flex;align-items:center;gap:9px;margin-top:8px;padding:8px 10px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;width:100%}
-.side-collapse:hover{color:var(--ink)}
+.side-collapse{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;margin-left:auto;padding:0;border:1px solid transparent;border-radius:9px;background:none;color:var(--muted);cursor:pointer;transition:background .12s var(--ease),color .12s var(--ease)}
+.side-collapse:hover{background:rgba(30,41,59,.06);color:var(--ink);border-color:var(--line)}
 .side-close,.menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
 .side-backdrop{display:none}
-.nav a .lbl,.side-collapse .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav a .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 @media (min-width:1024px){
   .layout.collapsed{grid-template-columns:72px 1fr}
   .layout.collapsed .side{padding:14px 8px}
-  .layout.collapsed .brand{justify-content:center;padding:4px 0 12px}
+  .layout.collapsed .brand{flex-direction:column;justify-content:center;gap:8px;padding:4px 0 12px}
   .layout.collapsed .brand-tx,
-  .layout.collapsed .nav a .lbl,
-  .layout.collapsed .side-collapse .lbl{display:none}
+  .layout.collapsed .nav a .lbl{display:none}
   .layout.collapsed .nav a{justify-content:center;padding:9px 0;position:relative}
   .layout.collapsed .nav a .count{position:absolute;top:2px;right:6px;margin:0;padding:0 4px;font-size:9.5px;line-height:14px}
   .layout.collapsed .nav-group>.gh{font-size:0;padding:0;height:1px;margin:8px 10px;background:var(--line);pointer-events:none}
   .layout.collapsed .nav-group>.gh .car{display:none}
   .layout.collapsed .nav-group>.gi{display:block}
-  .layout.collapsed .side-collapse{justify-content:center;padding:10px 0}
+  .layout.collapsed .side-collapse{margin:0}
   .layout.collapsed .side-collapse .icon{transform:scaleX(-1)}
 }
 @media (max-width:1023.98px){
